@@ -33,6 +33,7 @@ lib/types.ts
 lib/data.ts
 data/reports/.gitkeep
 data/reports/2026-03-30.json          ← sample data for dev/testing
+data/errors/.gitkeep
 config/newsletters.yaml
 config/pipeline.yaml
 __tests__/lib/data.test.ts
@@ -88,11 +89,13 @@ node_modules/
 .claude/
 ```
 
-- [ ] **Step 4: Create the data directory**
+- [ ] **Step 4: Create the data directories**
 
 ```bash
 mkdir -p data/reports
 touch data/reports/.gitkeep
+mkdir -p data/errors
+touch data/errors/.gitkeep
 ```
 
 - [ ] **Step 5: Verify the dev server starts**
@@ -265,13 +268,16 @@ import type { WeeklyReport, InsightEntry, ReportMeta } from '@/lib/types'
 // Type-level tests — if this file compiles, the types are correct.
 // Runtime test verifies shape of a minimal valid object.
 
-test('InsightEntry label union is correct', () => {
+// Note: these tests verify the module exports correctly and catch import errors.
+// They do not exhaustively verify TypeScript union correctness (that is a compile-time check).
+test('InsightEntry label union includes all four values', () => {
   const labels: InsightEntry['label'][] = [
     'TRUE_INSIGHT',
     'CANDIDATE_INSIGHT',
     'TREND',
+    'OBSERVATION',
   ]
-  expect(labels).toHaveLength(3)
+  expect(labels).toHaveLength(4)
 })
 
 test('WeeklyReport domains contain the four expected keys', () => {
@@ -347,7 +353,7 @@ export interface DomainSection {
 
 export interface InsightEntry {
   id: string
-  label: 'TRUE_INSIGHT' | 'CANDIDATE_INSIGHT' | 'TREND'
+  label: 'TRUE_INSIGHT' | 'CANDIDATE_INSIGHT' | 'TREND' | 'OBSERVATION'
   confidence: number
   domain: string
   sources: string[]
@@ -378,6 +384,7 @@ export interface SourceMeta {
   receivedDate: string
   domain: string
   wordCount: number
+  rawContent: string  // pipeline-internal field; present in JSON, used by Analyst agent
 }
 
 export interface ReportMeta {
@@ -777,6 +784,11 @@ test('renders TREND label', () => {
   expect(screen.getByText('TREND')).toBeInTheDocument()
 })
 
+test('renders OBSERVATION label', () => {
+  render(<ConfidenceBadge label="OBSERVATION" confidence={0} />)
+  expect(screen.getByText('OBSERVATION')).toBeInTheDocument()
+})
+
 test('renders confidence score', () => {
   render(<ConfidenceBadge label="TRUE_INSIGHT" confidence={5} />)
   expect(screen.getByText('5 / 5')).toBeInTheDocument()
@@ -786,6 +798,13 @@ test('applies dark style for TRUE_INSIGHT', () => {
   const { container } = render(<ConfidenceBadge label="TRUE_INSIGHT" confidence={5} />)
   const badge = container.querySelector('[data-label="TRUE_INSIGHT"]')
   expect(badge).toHaveClass('bg-zinc-900')
+})
+
+test('applies amber style for CANDIDATE_INSIGHT with dark text', () => {
+  const { container } = render(<ConfidenceBadge label="CANDIDATE_INSIGHT" confidence={3} />)
+  const badge = container.querySelector('[data-label="CANDIDATE_INSIGHT"]')
+  expect(badge).toHaveClass('bg-amber-400')
+  expect(badge).toHaveClass('text-amber-900')
 })
 ```
 
@@ -809,8 +828,9 @@ interface Props {
 
 const STYLES: Record<InsightEntry['label'], string> = {
   TRUE_INSIGHT: 'bg-zinc-900 text-white',
-  CANDIDATE_INSIGHT: 'bg-amber-400 text-white',
+  CANDIDATE_INSIGHT: 'bg-amber-400 text-amber-900',
   TREND: 'bg-zinc-200 text-zinc-500',
+  OBSERVATION: 'bg-zinc-100 text-zinc-400',
 }
 
 export function ConfidenceBadge({ label, confidence }: Props) {
@@ -1254,6 +1274,19 @@ test('renders empty state when no insights', () => {
   render(<DomainBreakdown label="Creative Strategy" section={{ insights: [] }} />)
   expect(screen.getByText(/no insights/i)).toBeInTheDocument()
 })
+
+test('renders higher-confidence insight before lower-confidence', () => {
+  const section: DomainSection = {
+    insights: [
+      { ...mockSection.insights[0], id: 'low', confidence: 2, insight: 'Low confidence insight.' },
+      { ...mockSection.insights[0], id: 'high', confidence: 5, insight: 'High confidence insight.' },
+    ],
+  }
+  render(<DomainBreakdown label="Test" section={section} />)
+  const allInsights = screen.getAllByText(/confidence insight/)
+  expect(allInsights[0].textContent).toContain('High confidence')
+  expect(allInsights[1].textContent).toContain('Low confidence')
+})
 ```
 
 - [ ] **Step 2: Run — expect failure**
@@ -1562,6 +1595,8 @@ import { notFound } from 'next/navigation'
 import { getReportByDate, getAllReportMeta } from '@/lib/data'
 import { ReportLayout } from '@/components/ReportLayout'
 
+export const dynamic = 'force-static'
+
 export async function generateStaticParams() {
   const reports = getAllReportMeta()
   return reports.map((r) => ({ date: r.date }))
@@ -1651,6 +1686,9 @@ Read `config/newsletters.yaml`. Extract:
 - The `gmail_label` value
 - The `senders` array (each has `email`, `name`, `domain`)
 
+Read `config/pipeline.yaml`. Extract:
+- `pipeline_version` — use this as the `pipelineVersion` value in `metadata`
+
 ### 2. Fetch emails from Gmail
 
 Search Gmail using the `gmail_search_messages` tool for two queries:
@@ -1685,6 +1723,8 @@ Be aggressive. If you're unsure whether something is content or noise, cut it. T
 Use the `domain` field from `config/newsletters.yaml` for senders in the config. For emails that only matched by label (not in the sender config), classify the domain as `culture` by default — it can be corrected in config later.
 
 ### 6. Write the output JSON
+
+Before writing, if the output file already exists, copy it to `data/reports/YYYY-MM-DD.harvester-backup.json` so the pre-harvest state is recoverable for debugging.
 
 Write a JSON file to the output path with this structure:
 
@@ -1806,16 +1846,16 @@ For each signal you classify as `CANDIDATE_INSIGHT`, populate the following stru
   "tension": "The contradiction held inside the insight, stated explicitly.",
   "territory": ["Creative direction 1", "Creative direction 2", "Creative direction 3"],
   "verificationNotes": {
-    "physicalReaction": { "score": 0, "rationale": "Your reasoning." },
-    "holdsTension": { "score": 0, "rationale": "Your reasoning." },
-    "generatesTerritory": { "score": 0, "rationale": "Your reasoning." },
-    "survivesAbstraction": { "score": 0, "rationale": "Your reasoning." },
-    "uncomfortableToSay": { "score": 0, "rationale": "Your reasoning." }
+    "physicalReaction": { "score": 0, "rationale": "" },
+    "holdsTension": { "score": 0, "rationale": "" },
+    "generatesTerritory": { "score": 0, "rationale": "" },
+    "survivesAbstraction": { "score": 0, "rationale": "" },
+    "uncomfortableToSay": { "score": 0, "rationale": "" }
   }
 }
 ```
 
-Leave `confidence` at 0 and all `score` fields at 0 — Agent 3 (The Editor) will complete the verification pass.
+Leave `confidence` at 0, all `score` fields at 0, and all `rationale` fields as empty strings — Agent 3 (The Editor) will complete the full verification pass. Do not write rationales here.
 
 The insight statement must:
 - Be a declarative sentence, not a question
@@ -1841,6 +1881,8 @@ When two or more newsletters from different sources appear to be circling the sa
 Cross-source convergence is a strong signal. Flag it even if you're not certain — the Editor will evaluate.
 
 ### 5. Write the updated JSON
+
+Before writing, copy the current file to `data/reports/YYYY-MM-DD.analyst-backup.json` so the Harvester's output is recoverable for debugging.
 
 Update the JSON file in place. Populate:
 - `domains.music.insights`, `domains.aiTech.insights`, `domains.culture.insights`, `domains.creativeStrategy.insights` — with the classified entries
@@ -1940,6 +1982,8 @@ Set `confidence` to the sum (0–5).
 - 3 → leave as `"CANDIDATE_INSIGHT"` (for manual review)
 - 0–2 → change `label` to `"TREND"` (or `"OBSERVATION"` if it has no behavioral component at all)
 
+After scoring all candidates, **remove from domain `insights` arrays** any entries with `label: "TREND"` or `label: "OBSERVATION"`. These belong in `observations`, not in the domain sections. Only `TRUE_INSIGHT` and `CANDIDATE_INSIGHT` entries should remain in `domains.X.insights`.
+
 ### 4. Curate the observations section
 
 Populate `observations` with:
@@ -1959,6 +2003,8 @@ For each:
 Be selective. Not every observation needs to appear here — only those that are interesting enough to flag for awareness even though they didn't become insights.
 
 ### 5. Write the final JSON
+
+Before writing, copy the current file to `data/reports/YYYY-MM-DD.editor-backup.json` so the Analyst's output is recoverable for debugging.
 
 Update the file in place:
 - `synthesis.macroArguments` — your constructed arguments
@@ -2011,7 +2057,11 @@ Execute the full 3-agent newsletter insight pipeline: Harvest → Analyze → Ed
 
 ## Before Running
 
-Read `config/pipeline.yaml` to get `lookback_days` and `pipeline_version`.
+Your arguments are: `$ARGUMENTS`
+
+If `--days N` appears in the arguments (e.g. `--days 14`), parse N as an integer and use it as the lookback window. Otherwise read `lookback_days` from `config/pipeline.yaml`.
+
+Read `config/pipeline.yaml` to get `lookback_days` (if not overridden) and `pipeline_version`.
 Read `config/newsletters.yaml` to confirm it has at least one sender configured.
 
 If `newsletters.yaml` only has the placeholder sender (`placeholder@example.com`), stop and tell the user to add real newsletter senders before running the pipeline.
@@ -2240,4 +2290,6 @@ All spec requirements have corresponding tasks. No gaps found.
 
 **Placeholder scan:** No TBDs or vague steps. All code blocks are complete. Agent prompts are specific and actionable.
 
-**Type consistency:** `InsightEntry`, `WeeklyReport`, `DomainSection`, `ReportMeta`, `MacroArgument`, `CrossSourceSignal`, `Observation`, `SourceMeta` — all defined in Task 4 and used consistently in Tasks 5–12. `verificationNotes` keys match between types and components.
+**Type consistency:** `InsightEntry`, `WeeklyReport`, `DomainSection`, `ReportMeta`, `MacroArgument`, `CrossSourceSignal`, `Observation`, `SourceMeta` — all defined in Task 4 and used consistently in Tasks 5–12. `verificationNotes` keys match between types and components. `rawContent` included in `SourceMeta` as pipeline-internal field. `InsightEntry.label` includes all four values (`TRUE_INSIGHT | CANDIDATE_INSIGHT | TREND | OBSERVATION`).
+
+**Post-reviewer fixes applied:** `data/errors/` directory, `OBSERVATION` label in type union and badge styles, `rawContent` in `SourceMeta`, `dynamic = 'force-static'` on archive date page, `$ARGUMENTS` parsing in pipeline command, Analyst prompt `verificationNotes` contradiction resolved, Editor instruction to remove TREND/OBSERVATION from domain arrays, intermediate backup files in all three agents, pipeline version read from config in Harvester, confidence sort order test added to DomainBreakdown.
