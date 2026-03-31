@@ -6,7 +6,7 @@
 
 **Architecture:** Monorepo — Next.js app (SSG) + pipeline agent definitions + JSON data files all in one repo. The pipeline writes `data/reports/YYYY-MM-DD.json`, commits, pushes to `main`, and Vercel rebuilds automatically. Three Claude Code subagents (Harvester → Analyst → Editor) run in sequence, each enriching the same JSON file.
 
-**Tech Stack:** Next.js 15 (App Router, SSG), TypeScript, Tailwind CSS, Jest + @testing-library/react, js-yaml, Claude Code subagents, Gmail MCP, Vercel git integration.
+**Tech Stack:** Next.js 16.2.1 (App Router, SSG), TypeScript, Tailwind CSS v4 (configured via CSS, no tailwind.config.ts), Jest + @testing-library/react, js-yaml, Claude Code subagents, Gmail MCP, Vercel git integration.
 
 ---
 
@@ -15,7 +15,6 @@
 **Created:**
 ```
 next.config.ts
-tailwind.config.ts
 jest.config.js
 jest.setup.ts
 app/layout.tsx
