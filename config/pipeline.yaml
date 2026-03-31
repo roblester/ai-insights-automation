@@ -1,0 +1,10 @@
+# Number of days back to search for newsletters on each run.
+lookback_days: 7
+
+# Increment this when the JSON schema changes.
+pipeline_version: "0.1.0"
+
+# Uncomment and set after 4-6 weeks of eval data:
+# thresholds:
+#   true_insight: 4
+#   candidate_insight: 3

@@ -1,0 +1,10 @@
+# Gmail label used as an on-ramp for ad-hoc newsletter sources.
+# Any email with this label is included in addition to the sender list.
+gmail_label: "insight-pipeline"
+
+# Primary sender list. Add new newsletters here.
+# Domains: music | aiTech | culture | creativeStrategy
+senders:
+  - email: placeholder@example.com
+    name: "Example Newsletter"
+    domain: music
