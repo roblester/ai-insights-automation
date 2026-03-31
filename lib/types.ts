@@ -1,7 +1,11 @@
+/** The four newsletter domains this system processes. */
+export type Domain = 'music' | 'aiTech' | 'culture' | 'creativeStrategy'
+
 export interface WeeklyReport {
   metadata: {
     date: string
     dateRange: { start: string; end: string }
+    /** Total emails scanned in the lookback window (may exceed sources.length if some were skipped). */
     sourcesProcessed: number
     pipelineVersion: string
   }
@@ -23,12 +27,12 @@ export interface MacroArgument {
   title: string
   argument: string
   supportingInsights: string[]
-  domains: string[]
+  domains: Domain[]
 }
 
 export interface CrossSourceSignal {
   topic: string
-  sources: { name: string; domain: string }[]
+  sources: { name: string; domain: Domain }[]
   pattern: string
   hypothesis: string
 }
@@ -40,8 +44,9 @@ export interface DomainSection {
 export interface InsightEntry {
   id: string
   label: 'TRUE_INSIGHT' | 'CANDIDATE_INSIGHT' | 'TREND' | 'OBSERVATION'
-  confidence: number
-  domain: string
+  /** Verification score 1–5. 4–5 = TRUE_INSIGHT, 3 = CANDIDATE_INSIGHT, 0–2 = demoted. */
+  confidence: 0 | 1 | 2 | 3 | 4 | 5
+  domain: Domain
   sources: string[]
   observation: string
   behavior: string
@@ -59,7 +64,7 @@ export interface InsightEntry {
 
 export interface Observation {
   source: string
-  domain: string
+  domain: Domain
   content: string
   whyNotPromoted: string
 }
@@ -68,7 +73,7 @@ export interface SourceMeta {
   name: string
   sender: string
   receivedDate: string
-  domain: string
+  domain: Domain
   wordCount: number
   rawContent: string  // pipeline-internal field; present in JSON, used by Analyst agent
 }
