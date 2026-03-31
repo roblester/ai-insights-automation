@@ -5,6 +5,74 @@ gmail_label: "insight-pipeline"
 # Primary sender list. Add new newsletters here.
 # Domains: music | aiTech | culture | creativeStrategy
 senders:
-  - email: placeholder@example.com
-    name: "Example Newsletter"
-    domain: music
+
+  # AI & Technology
+  - email: swyx+ainews@substack.com
+    name: "AINews"
+    domain: aiTech
+
+  - email: swyx@substack.com
+    name: "Latent.Space"
+    domain: aiTech
+
+  - email: thebatch@deeplearning.ai
+    name: "The Batch (DeepLearning.AI)"
+    domain: aiTech
+
+  - email: datapoints@deeplearning.ai
+    name: "Data Points (DeepLearning.AI)"
+    domain: aiTech
+
+  - email: simonw@substack.com
+    name: "Simon Willison's Newsletter"
+    domain: aiTech
+
+  - email: aicollectivenewsletter@mail.beehiiv.com
+    name: "The AI Collective"
+    domain: aiTech
+
+  - email: clairexie@substack.com
+    name: "Women in AI Weekly"
+    domain: aiTech
+
+  - email: artofsaience@substack.com
+    name: "The Art of Saience"
+    domain: aiTech
+
+  # Creative Strategy & Advertising
+  - email: gamediscoverability@substack.com
+    name: "GameDiscoverCo"
+    domain: creativeStrategy
+
+  - email: futuresocial@mail.beehiiv.com
+    name: "Future Social"
+    domain: creativeStrategy
+
+  - email: matt@mattnavarra.com
+    name: "Matt Navarra"
+    domain: creativeStrategy
+
+  - email: foundercoho@substack.com
+    name: "FounderCoHo"
+    domain: creativeStrategy
+
+  - email: no-reply@lebook.com
+    name: "LE BOOK"
+    domain: creativeStrategy
+
+  # Culture & Society
+  - email: tom.ffiske@mail.immersivewire.com
+    name: "The Immersive Wire"
+    domain: culture
+
+  - email: afterschool@substack.com
+    name: "After School (Casey Lewis)"
+    domain: culture
+
+  - email: contact@onx.studio
+    name: "Onassis ONX"
+    domain: culture
+
+  - email: newsletter@shotdeck.com
+    name: "ShotDeck"
+    domain: culture
