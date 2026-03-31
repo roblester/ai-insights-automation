@@ -34,6 +34,13 @@ export function ReportLayout({ report }: Props) {
     year: 'numeric',
   })
 
+  // Extract insight counts using DOMAIN_LABELS keys to stay in sync
+  const allInsights = (Object.keys(DOMAIN_LABELS) as Array<keyof WeeklyReport['domains']>).flatMap(
+    (key) => domains[key].insights
+  )
+  const trueInsightCount = allInsights.filter((i) => i.label === 'TRUE_INSIGHT').length
+  const candidateCount = allInsights.filter((i) => i.label === 'CANDIDATE_INSIGHT').length
+
   return (
     <div className="max-w-3xl mx-auto px-8 py-14">
       {/* Nav */}
@@ -59,12 +66,8 @@ export function ReportLayout({ report }: Props) {
         </p>
         <div className="flex gap-6 mt-4 font-sans text-sm text-zinc-400">
           <span>{metadata.sourcesProcessed} sources</span>
-          <span>
-            {domains.music.insights.concat(domains.aiTech.insights, domains.culture.insights, domains.creativeStrategy.insights).filter((i) => i.label === 'TRUE_INSIGHT').length} true insights
-          </span>
-          <span>
-            {domains.music.insights.concat(domains.aiTech.insights, domains.culture.insights, domains.creativeStrategy.insights).filter((i) => i.label === 'CANDIDATE_INSIGHT').length} candidates
-          </span>
+          <span>{trueInsightCount} true insights</span>
+          <span>{candidateCount} candidates</span>
         </div>
       </div>
 
@@ -83,8 +86,8 @@ export function ReportLayout({ report }: Props) {
         <>
           <SectionHeader>Still Just Observations</SectionHeader>
           <div className="bg-white border border-zinc-200 rounded-lg divide-y divide-zinc-100">
-            {observations.map((obs, i) => (
-              <div key={i} className="px-7 py-5">
+            {observations.map((obs) => (
+              <div key={`${obs.source}-${obs.content.slice(0, 20)}`} className="px-7 py-5">
                 <p className="text-[15px] text-zinc-600 mb-1">{obs.content}</p>
                 <p className="font-sans text-xs italic text-zinc-400 mb-1">{obs.whyNotPromoted}</p>
                 <p className="font-sans text-[11px] text-zinc-300">
