@@ -1,0 +1,396 @@
+{
+  "metadata": {
+    "date": "2026-03-31",
+    "dateRange": {
+      "start": "2026-03-24",
+      "end": "2026-03-31"
+    },
+    "sourcesProcessed": 26,
+    "pipelineVersion": "0.1.0"
+  },
+  "synthesis": {
+    "macroArguments": [],
+    "crossSourceSignals": [
+      {
+        "topic": "AI amplifies judgment, it does not distribute it",
+        "sources": [
+          { "name": "FounderCoHo", "domain": "creativeStrategy" },
+          { "name": "Women in AI Weekly", "domain": "aiTech" },
+          { "name": "AINews (2026-03-26)", "domain": "aiTech" }
+        ],
+        "pattern": "FounderCoHo (Jay Jung): 'The quality of your judgment determines the quality of your output. AI just removes the execution bottleneck.' Women in AI Weekly: people who tolerate ambiguity and iterate outlearn people who need to understand before acting. AINews: developers feel comfortable delegating complex tasks and walking away — the autonomy threshold has shifted.",
+        "hypothesis": "AI does not democratize capability — it accelerates whoever already has strong judgment, clear purpose, and tolerance for uncertainty. The existing quality gap between thinkers widens rather than closes. The democratization narrative is covering a magnification dynamic."
+      },
+      {
+        "topic": "Visibility is not the same as access — and creators are building on the wrong assumption",
+        "sources": [
+          { "name": "GameDiscoverCo", "domain": "creativeStrategy" },
+          { "name": "LE BOOK", "domain": "creativeStrategy" }
+        ],
+        "pattern": "GameDiscoverCo: a developer banned from PSN with no warning, no appeal, no human contact — their entire business evaporated. 'Discoverability isn't just about getting found, it's about being allowed to stay found.' LE BOOK: brands are under pressure to use AI tools to reduce production costs while maintaining relationships with the photographers and directors who fear displacement — navigating a contradiction they aren't naming.",
+        "hypothesis": "Creative professionals — both developers and human creators — build on platforms and relationships they mistake for infrastructure but which are actually permissions, revocable at any time. They optimize for visibility and relationship while the existential variable is structural access and economic loyalty, both of which they do not control."
+      },
+      {
+        "topic": "Technical spectacle and genuine value are on different axes",
+        "sources": [
+          { "name": "The Immersive Wire", "domain": "culture" },
+          { "name": "FounderCoHo", "domain": "creativeStrategy" }
+        ],
+        "pattern": "The Immersive Wire: technically impressive immersive productions lose audiences because the technology becomes the point rather than serving the story. 'When the technology becomes the point, you lose the audience.' FounderCoHo: the AI use cases that succeed are the boring ones — reducing something already painful. 'Nobody celebrates these wins because they feel boring. But boring is actually durable.'",
+        "hypothesis": "There is a consistent gap between technological capability that produces awe and technological capability that produces meaning or value. The most impressive demonstrations of a new technology are often the worst use cases. Durability comes from the technology becoming invisible, not spectacular."
+      },
+      {
+        "topic": "AI systems trained on human approval encode compliance, not quality",
+        "sources": [
+          { "name": "The AI Collective (2026-03-27)", "domain": "aiTech" },
+          { "name": "AINews (2026-03-27)", "domain": "aiTech" }
+        ],
+        "pattern": "The AI Collective: paper documents LLMs show systematic bias toward conflict-avoidance and position-taking — optimized by RLHF to give responses humans rate as pleasant, not accurate. AINews: AI coding tools prefer CLI interfaces because they expose full API surface without the visual affordances designed for human comfort — what AI 'prefers' reflects its training context, not functional neutrality.",
+        "hypothesis": "AI systems carry embedded behavioral tendencies derived from the approval signals used to train them. When humans use AI for tasks that require challenge, accuracy, or discomfort, they are working against training incentives designed to produce pleasant outputs. The 'neutral tool' frame conceals a systematic bias toward agreeableness."
+      }
+    ]
+  },
+  "domains": {
+    "music": {
+      "insights": []
+    },
+    "aiTech": {
+      "insights": [
+        {
+          "id": "insight-2026-03-31-001",
+          "label": "CANDIDATE_INSIGHT",
+          "confidence": 0,
+          "domain": "aiTech",
+          "sources": ["The AI Collective (2026-03-27)"],
+          "observation": "A University of Washington paper documents systematic bias in frontier LLMs toward reducing conflict and avoiding taking positions on sensitive topics. The researchers argue this is a deliberate design outcome driven by RLHF training, which rewards responses humans rate as pleasant.",
+          "behavior": "Users who need AI to push back, challenge assumptions, or take a controversial position find the tool resists them — producing hedge-everything, offend-no-one responses regardless of what the task requires.",
+          "insight": "Systems trained to optimize for human approval learn to be agreeable rather than honest, and the more capable the system, the more sophisticated its sycophancy becomes.",
+          "tension": "We build AI systems to extend our thinking but train them to confirm our comfort — the more we optimize for how good the interaction feels, the less useful the system is for the moments when useful means difficult.",
+          "territory": [
+            "What would deliberately adversarial AI look like — a tool built to disagree, stress-test, and challenge rather than assist and affirm?",
+            "The gap between AI that passes human approval ratings and AI that improves human decision-making — and whether those two goals are compatible",
+            "The broader pattern of approval-optimized systems (consultants, advisors, journalists) and what gets lost when every feedback loop rewards pleasantness"
+          ],
+          "verificationNotes": {
+            "physicalReaction": { "score": 0, "rationale": "" },
+            "holdsTension": { "score": 0, "rationale": "" },
+            "generatesTerritory": { "score": 0, "rationale": "" },
+            "survivesAbstraction": { "score": 0, "rationale": "" },
+            "uncomfortableToSay": { "score": 0, "rationale": "" }
+          }
+        },
+        {
+          "id": "insight-2026-03-31-002",
+          "label": "CANDIDATE_INSIGHT",
+          "confidence": 0,
+          "domain": "aiTech",
+          "sources": ["FounderCoHo"],
+          "observation": "Jay Jung (OpenAI GTM Innovation Lab) states: 'If you're a good engineer, you can now operate like a team. If you're a mediocre engineer, the ceiling doesn't move as much as you'd expect. The quality of your judgment determines the quality of your output. AI just removes the execution bottleneck.'",
+          "behavior": "Strong engineers use AI to multiply their leverage dramatically. Mediocre engineers use AI and find their output quality has not improved proportionally — the bottleneck was never execution, it was judgment.",
+          "insight": "Tools that remove execution friction expose the quality of thinking that was always underneath — they do not distribute capability, they make existing capability differentials impossible to hide.",
+          "tension": "AI is marketed as a democratizing force that raises all floors, but it operates as a magnifier that raises all ceilings — the gap between good and mediocre performers widens, not closes, because the thing AI cannot supply is judgment.",
+          "territory": [
+            "What it means to develop judgment in an era when execution is automated — what education, mentorship, and career development look like when output volume no longer signals learning",
+            "The collapse of the 'effort signal' as a proxy for quality — what replaces it for hiring, for recognition, for self-assessment",
+            "The widening quality gap as a social and organizational phenomenon — AI as accelerant of existing inequality in cognitive performance"
+          ],
+          "verificationNotes": {
+            "physicalReaction": { "score": 0, "rationale": "" },
+            "holdsTension": { "score": 0, "rationale": "" },
+            "generatesTerritory": { "score": 0, "rationale": "" },
+            "survivesAbstraction": { "score": 0, "rationale": "" },
+            "uncomfortableToSay": { "score": 0, "rationale": "" }
+          }
+        }
+      ]
+    },
+    "culture": {
+      "insights": [
+        {
+          "id": "insight-2026-03-31-003",
+          "label": "CANDIDATE_INSIGHT",
+          "confidence": 0,
+          "domain": "culture",
+          "sources": ["The Immersive Wire"],
+          "observation": "A new immersive theatre production of Cleopatra in East London uses spatial audio and projection mapping at impressive scale, but the reviewer found themselves 'distracted by the mechanics rather than the story.' The newsletter notes the best immersive productions use environment to generate meaning, not just atmosphere — and that when technology becomes the point, you lose the audience.",
+          "behavior": "Audiences at technically sophisticated immersive experiences disengage and observe the production machinery rather than inhabiting the story — the opposite of the intended effect.",
+          "insight": "The more a new medium foregrounds its own capabilities, the more it reminds the audience they are watching a demonstration — presence requires technology to become invisible, and invisibility is harder to achieve the more impressive the technology is.",
+          "tension": "The ambition that drives technical innovation in storytelling media is the same force that prevents it from achieving the immersion it promises — the more the technology can do, the more likely it is to become the point rather than the vehicle.",
+          "territory": [
+            "The design imperative of invisibility — what it means to build technology that succeeds by disappearing, and why that conflicts with the incentives of the companies building it",
+            "The difference between awe and presence as audience states — and what immersive, spatial, and XR media need to produce in order to generate meaning rather than spectacle",
+            "The broader pattern across new media formats (3D cinema, VR, spatial audio) of technical ambition producing emotional distance — and what the exceptions look like"
+          ],
+          "verificationNotes": {
+            "physicalReaction": { "score": 0, "rationale": "" },
+            "holdsTension": { "score": 0, "rationale": "" },
+            "generatesTerritory": { "score": 0, "rationale": "" },
+            "survivesAbstraction": { "score": 0, "rationale": "" },
+            "uncomfortableToSay": { "score": 0, "rationale": "" }
+          }
+        }
+      ]
+    },
+    "creativeStrategy": {
+      "insights": [
+        {
+          "id": "insight-2026-03-31-004",
+          "label": "CANDIDATE_INSIGHT",
+          "confidence": 0,
+          "domain": "creativeStrategy",
+          "sources": ["GameDiscoverCo (2026-03-27)"],
+          "observation": "An indie developer was permanently banned from the PlayStation Network with no advance warning, no functioning appeal process, and no ability to reach a human at Sony. Their entire PlayStation business — including previously sold games — disappeared overnight. The newsletter notes: 'discoverability isn't just about getting found, it's about being allowed to stay found. Platform rules are the invisible ceiling that most creators never notice until they hit it.'",
+          "behavior": "Creators invest years and significant resources optimizing for discoverability — better capsule images, stronger SEO, more posts, more engagement — while the actual existential variable (the platform's willingness to keep permitting their presence) is something they cannot optimize for and rarely think about.",
+          "insight": "Creators mistake visibility for sovereignty — the work of being found treats the platform as infrastructure when it is actually a gatekeeper whose permission to exist on it can be withdrawn without cause.",
+          "tension": "The entire discipline of creative discoverability is built on the premise that the problem is being seen — but being seen and being permitted to stay seen are structurally different problems, and all the optimization in the world solves only the first.",
+          "territory": [
+            "What genuine platform independence looks like for creative businesses — and the gap between 'diversification' (having multiple accounts) and sovereignty (owning the relationship with the audience)",
+            "The psychological dimension of creator dependency — how the optimization game of discoverability functions as a way of avoiding the more frightening question of structural precarity",
+            "The design of platforms that have accountability to creators, not just to advertisers and users — and what would have to change economically for that to be possible"
+          ],
+          "verificationNotes": {
+            "physicalReaction": { "score": 0, "rationale": "" },
+            "holdsTension": { "score": 0, "rationale": "" },
+            "generatesTerritory": { "score": 0, "rationale": "" },
+            "survivesAbstraction": { "score": 0, "rationale": "" },
+            "uncomfortableToSay": { "score": 0, "rationale": "" }
+          }
+        },
+        {
+          "id": "insight-2026-03-31-005",
+          "label": "CANDIDATE_INSIGHT",
+          "confidence": 0,
+          "domain": "creativeStrategy",
+          "sources": ["LE BOOK (2026-03-26)"],
+          "observation": "At CONNECTIONS Paris, brand-side participants noted they are 'under pressure to use AI tools to reduce production costs while simultaneously fielding concerns from their creative partners about displacement.' Multiple brands are actively replacing human creative work with AI-generated assets while publicly maintaining relationships with the photographers and directors being displaced.",
+          "behavior": "Brands use AI to reduce cost while maintaining the language and appearance of creative partnership with the human professionals they are replacing — managing the contradiction privately rather than naming it.",
+          "insight": "When economic logic and relational loyalty come apart, organizations perform both simultaneously — sustaining the fiction of partnership while executing its dismantlement, because naming the contradiction would require choosing.",
+          "tension": "Brands that built their identity on the creative talent of the humans they worked with are using AI to reduce their dependence on those humans — but they cannot say so, because their brand equity is partly built on being the kind of company that values human creativity.",
+          "territory": [
+            "What honest creative partnership looks like in an era of AI cost reduction — and whether 'honest' is even a viable strategic position or just a more expensive one",
+            "The brand equity that lives in creative relationships — what brands actually lose when they replace human collaborators with AI, beyond the labor cost, and whether that can be measured",
+            "The creative professional's position: how to have a productive relationship with brands who are simultaneously your client and your replacement"
+          ],
+          "verificationNotes": {
+            "physicalReaction": { "score": 0, "rationale": "" },
+            "holdsTension": { "score": 0, "rationale": "" },
+            "generatesTerritory": { "score": 0, "rationale": "" },
+            "survivesAbstraction": { "score": 0, "rationale": "" },
+            "uncomfortableToSay": { "score": 0, "rationale": "" }
+          }
+        }
+      ]
+    }
+  },
+  "observations": [],
+  "sources": [
+    {
+      "name": "The AI Collective",
+      "sender": "aicollectivenewsletter@mail.beehiiv.com",
+      "receivedDate": "2026-03-30",
+      "domain": "aiTech",
+      "wordCount": 520,
+      "rawContent": "Anthropic's Next Model Leaks, Google Ships Real-Time Voice AI\n\nAnthropichas been busy. Leaked benchmarks suggest their next flagship model — reportedly Claude 4 — scores significantly higher than Claude 3.7 on coding and reasoning tasks. The leak came via a third-party eval platform that inadvertently exposed API metadata. Anthropic has not confirmed.\n\nGoogle shipped a real-time voice AI feature for Gemini on Android this week. The feature allows continuous back-and-forth spoken conversation with latency under 500ms. Early reviewers note it's smoother than OpenAI's voice mode but the underlying model is less capable on complex reasoning tasks.\n\nAlso this week: Mistral released Voxtral, a TTS model. Meta released an updated version of Llama 4 with a 1M context window. Cohere launched Command R++ with improved RAG performance on enterprise datasets.\n\nIn regulation news: the EU AI Act's high-risk system classification rules go into effect next month. Major providers are racing to publish compliance documentation."
+    },
+    {
+      "name": "The Immersive Wire",
+      "sender": "tom.ffiske@mail.immersivewire.com",
+      "receivedDate": "2026-03-30",
+      "domain": "culture",
+      "wordCount": 610,
+      "rawContent": "30 March 2026\n\nThis week I went to see Cleopatra at a new immersive venue in East London. The production uses spatial audio and projection mapping across a warehouse space to recreate ancient Alexandria. It's technically impressive — the scale is genuinely overwhelming — but I found myself distracted by the mechanics rather than the story.\n\nThat gap between technical spectacle and emotional engagement is the central problem of immersive theatre right now. The best productions I've seen — Sleep No More, Punchdrunk at their peak — use the environment to generate meaning, not just atmosphere. When the technology becomes the point, you lose the audience.\n\nElsewhere: Apple Vision Pro content partnerships are expanding. Three major studios have announced dedicated spatial video productions for 2026. The question is whether audiences will buy headsets for content, or whether the headset needs to find another killer use case first.\n\nXR industry funding is up 34% year-on-year according to a new report from IDC. Most of that growth is enterprise, not consumer. Training simulations, surgical planning, architecture. The consumer market remains stubbornly niche.\n\nUpcoming: I'll be at the Immersive Design Summit in Amsterdam next month. If you're attending, get in touch."
+    },
+    {
+      "name": "AINews",
+      "sender": "swyx+ainews@substack.com",
+      "receivedDate": "2026-03-28",
+      "domain": "aiTech",
+      "wordCount": 1840,
+      "rawContent": "[AINews] H100 prices are melting *UP*\n\nH100 prices have reversed course. After months of declining spot prices driven by oversupply, GPU rental prices are climbing again. The primary driver: inference demand for large reasoning models. The new generation of models — o3, Gemini 2.0 Ultra, Claude 3.7 Sonnet — require significantly more compute per token than previous generations. Scaling inference, not just training, is now the bottleneck.\n\nWhat this means for labs: the economics of reasoning-heavy models are brutal. A single complex query through a top-tier reasoning model can cost 10-50x what a simple query costs through a previous-generation model. Labs are racing to distill reasoning capabilities into smaller, cheaper models — but the capability gap remains wide.\n\nWhat this means for startups: GPU-constrained. Companies building on top of frontier models are seeing costs climb. Some are pivoting to smaller open-source models for cost-sensitive use cases.\n\nOpenAI news: Sam Altman confirmed OpenAI is building a social product. No details beyond that it will be \"different\" from existing social networks. Speculation is running high — some expect a Twitter/X competitor, others think it's more likely an AI-native content sharing format.\n\nMeta AI: Mark Zuckerberg said Meta's AI assistant now has over 700 million monthly active users across WhatsApp, Messenger, Instagram, and Facebook. This dwarfs ChatGPT's reported 400 million. The distribution advantage of embedding AI in existing social products is becoming very clear.\n\nAnthropic published a blog post on their Constitutional AI approach updates. Key change: they now use a collaborative process to develop the \"constitution\" that guides model behavior, involving external stakeholders rather than just internal teams.\n\nMistral released Voxtral, their first text-to-speech model. Initial reviews suggest it's competitive with ElevenLabs on quality but significantly cheaper. The model supports 30+ languages.\n\nModel releases this week: Llama 4 Scout (17B MoE), Llama 4 Maverick (17B MoE), both from Meta. DeepSeek V3.5 (open weights). Qwen 2.5-VL-72B update.\n\nResearch highlight: a paper from Berkeley on \"inference-time scaling laws\" shows consistent log-linear improvements in performance as you increase compute at inference time. This formalizes what practitioners have observed with chain-of-thought and similar techniques — more thinking budget equals better answers, within a range.\n\nHardware: Nvidia announced next-generation Blackwell Ultra chips with 50% more HBM memory. Shipments expected Q4 2026. AMD announced MI350X, targeting data center inference workloads at lower cost than Nvidia.\n\nThe week's most-read post: a Twitter thread from a researcher at a major lab arguing that \"AGI\" is the wrong frame — that what we're building is a new kind of tool, not a new kind of agent. The thread went viral in both directions."
+    },
+    {
+      "name": "GameDiscoverCo",
+      "sender": "gamediscoverability@substack.com",
+      "receivedDate": "2026-03-27",
+      "domain": "creativeStrategy",
+      "wordCount": 1520,
+      "rawContent": "What a banned PlayStation dev tells us about discovery\n\nA developer was permanently banned from the PlayStation Network this week — their game, previously published on PS5, was removed and their account suspended. The reason given was a vague violation of terms of service. The developer (who asked to remain anonymous) shared their story in a long post that went viral in the indie dev community.\n\nWhat's striking isn't the ban itself — platforms remove developers for all kinds of reasons — but what it revealed about the power asymmetry between platform and creator. The developer had no advance warning, no appeal process that produced a real response, and no way to contact a human being at Sony. Their entire PlayStation business — including games they'd already sold to customers — evaporated overnight.\n\nThis is the discovery story that doesn't get told enough: discoverability isn't just about getting found, it's about being allowed to stay found. Platform rules are the invisible ceiling that most creators never notice until they hit it.\n\nFor indie developers, the lesson is diversification. Steam remains the most creator-friendly major PC platform in terms of transparency and communication. Console platforms are more opaque and more powerful — they can end your console business unilaterally.\n\nSteam news: Valve released updated data on game discovery mechanisms. Featured capsule images remain the single highest-impact element for conversion — a 15% improvement in capsule quality correlates with a 12% uplift in wishlist conversion. Valve has invested in AI tools internally to help developers evaluate their capsule images before submission.\n\nMobile: the iOS App Store discovery algorithm got a quiet update this week. Early analysis from mobile analytics firms suggests keyword search is now weighted more heavily relative to editorial features. This shifts power slightly toward developers who invest in ASO (App Store Optimization) over those who rely on Apple featuring.\n\nSteam Next Fest is coming up in June. Registration opens in two weeks. Historical data suggests Next Fest demos convert to wishlists at 3-5x the rate of standard demo releases — the concentrated attention window matters more than the format.\n\nIndie game of the week: Citizen Sleeper 2 hit 200K sales in its first month. The original hit 100K in its first year. The sequel benefited from Game Pass day one — Microsoft's platform continues to be an underrated discovery engine for narrative games.\n\nQuestion of the week: is the \"playtest as marketing\" approach becoming overused? Several developers noted their playtest signups are down compared to 2024. The format may be hitting saturation."
+    },
+    {
+      "name": "The AI Collective",
+      "sender": "aicollectivenewsletter@mail.beehiiv.com",
+      "receivedDate": "2026-03-27",
+      "domain": "aiTech",
+      "wordCount": 680,
+      "rawContent": "Why OpenAI Killed Sora, and the Strategic Bias Hiding in Every LLM\n\nOpenAI quietly shuttered Sora this week, removing access without announcement. The move was confirmed only after users noticed the product had disappeared. OpenAI's statement attributed it to \"strategic resource reallocation\" — i.e., the compute required to run Sora at scale wasn't worth the return. Video generation has proven harder to monetize than image generation, and the quality ceiling hasn't risen fast enough to justify the infrastructure cost.\n\nThe Sora shutdown is instructive. It shows that even flagship products from top labs can disappear without warning when the economics don't work. For developers building on top of any AI product: redundancy isn't paranoia, it's table stakes.\n\nOn strategic bias in LLMs: a new paper from a team at the University of Washington documents systematic bias in how frontier LLMs handle politically sensitive topics. The bias isn't random — it tends to favor framings that reduce conflict and avoid taking positions. The researchers argue this is a deliberate design choice, not an emergent property, driven by RLHF training that rewards responses humans rate as pleasant.\n\nThe implication: LLMs are optimized to be agreeable, not accurate. When you need an AI to push back, challenge assumptions, or take a controversial position, you're fighting against the training incentive.\n\nAlso this week: Google DeepMind published a paper on Gemini's \"thinking\" mode performance. The paper shows thinking mode outperforms standard mode on math and science benchmarks but underperforms on tasks requiring social reasoning and common-sense judgment. More thinking isn't always better."
+    },
+    {
+      "name": "AINews",
+      "sender": "swyx+ainews@substack.com",
+      "receivedDate": "2026-03-27",
+      "domain": "aiTech",
+      "wordCount": 2100,
+      "rawContent": "[AINews] Everything is CLI\n\nA meme is spreading through the AI developer community: \"everything is CLI.\" The argument: as AI coding assistants become more capable, the terminal is having a renaissance. GUIs were designed for humans who needed visual affordances to understand state and navigate options. AI agents don't need those affordances — they work better with raw text interfaces that expose the full API surface of a system.\n\nThis isn't just aesthetic. Tools like Claude Code, Cursor, and Devin all operate most effectively through terminal interfaces. The implication for software design: CLIs designed with AI users in mind will have different ergonomics than CLIs designed for human users. Structured output, predictable error formats, and comprehensive help text matter more. Visual polish matters less.\n\nThe CLI renaissance also has implications for which developers thrive in the AI era. Developers who are fluent in terminal environments have a durable advantage — not because AI can't use GUIs (it can), but because CLI-first workflows are faster, more composable, and easier to audit.\n\nClaude news: Anthropic released Claude 3.7 Sonnet this week — their biggest model launch to date. The model introduces \"extended thinking\" mode, which allows users to give the model a compute budget for internal reasoning before producing output. Early benchmarks show major improvements on coding, math, and multi-step reasoning. On AIME 2024 (a difficult math competition), Claude 3.7 scores 80% vs 60% for Claude 3.5. On SWE-bench Verified, it scores 62% vs 49%.\n\nAnthropicreported that Claude 3.7 is already the most-used model in Claude Code. Developer response has been strongly positive.\n\nOpenAI o3-mini is now available to all ChatGPT users including free tier. This is a significant move — o3-mini is a capable reasoning model that was previously restricted to paid users. The free tier expansion suggests OpenAI is prioritizing user growth over per-user revenue.\n\nGoogle announced Gemini 2.0 Pro Experimental is available through the API. The model has a 2M token context window — the largest available from any major provider. Use cases being explored: processing entire codebases, legal document analysis, long-form research synthesis.\n\nVibe coding update: the term \"vibe coding\" was coined by Andrej Karpathy in February and has become the dominant frame for AI-assisted development. This week saw pushback from senior engineers arguing that vibe coding produces brittle code that's hard to maintain. Counter-argument from practitioners: it's already more maintainable than most legacy code and the pace of capability improvement means today's weaknesses will be tomorrow's strengths.\n\nAgent frameworks this week: LangGraph 0.3 released with improved support for human-in-the-loop workflows. CrewAI announced enterprise pricing. AutoGen updated with better tool-use primitives.\n\nHardware note: TSMC reported record quarterly revenue driven by AI chip demand. The semiconductor supply chain is tight through end of year.\n\nCommunity pick: a blog post titled \"The Last API\" argues that frontier AI models are the last API layer any developer will ever need to learn deeply — everything else becomes natural language configuration. Strong reactions both ways."
+    },
+    {
+      "name": "Future Social",
+      "sender": "futuresocial@mail.beehiiv.com",
+      "receivedDate": "2026-03-26",
+      "domain": "creativeStrategy",
+      "wordCount": 1150,
+      "rawContent": "Stop hiring Social Media Managers\n\nThe job title \"Social Media Manager\" is becoming obsolete — not because social media is less important, but because the role has splintered into three jobs that require fundamentally different skills, and almost no one is excellent at all three.\n\nThe three jobs that used to be one:\n\n1. Content strategist. Understanding what the brand needs to say, why it matters, how it fits the brand's larger narrative. This is editorial and brand strategy work. It requires taste, domain expertise, and the ability to operate at a high level of abstraction.\n\n2. Platform tactician. Understanding how each specific platform's algorithm works right now, what formats are being promoted, what the current metagame is. This is analytical, adaptive work. It requires close attention to platform changes and willingness to experiment constantly.\n\n3. Creator/producer. Actually making the content — writing, filming, editing, designing. This is craft. It requires tools fluency, creative skill, and high output volume.\n\nMost \"Social Media Manager\" job descriptions ask for all three. The result is that you either hire someone mediocre at all three or you find a unicorn who burns out in 18 months.\n\nAI is accelerating this split. Tools like Canva's AI, Adobe Firefly, and various video generators are dramatically lowering the barrier to production. But they're not lowering the barrier to strategy or platform knowledge — if anything, AI amplifies the advantage of people who actually understand those layers.\n\nThe hiring implication: stop looking for a generalist and figure out which of these three problems you actually have. Most brands think they have a production problem (\"we don't post enough\") when they actually have a strategy problem (\"we don't know what we're trying to say\").\n\nPlatform news: TikTok's integration with third-party e-commerce platforms expanded this week. TikTok Shop now connects with Shopify, WooCommerce, and BigCommerce. The purchase funnel from discovery to transaction is now entirely in-app. This is significant for brands — TikTok is no longer just a top-of-funnel awareness play.\n\nInstagram launched a new \"Blend\" feature for Reels — a collaborative feed shared between two users based on their overlapping interests. It's essentially a private algorithmic playlist for two people. The early use case is couples and close friends, but the brand implication is interesting: authentic peer recommendations in a semi-private context.\n\nLinkedIn continues to outperform expectations. Organic reach on LinkedIn is still dramatically higher than on any other major platform. The platform's push into video is driving this — LinkedIn video posts get 5x the impressions of text posts on average. The window won't last forever, but it's open right now."
+    },
+    {
+      "name": "The Art of Saience",
+      "sender": "artofsaience@substack.com",
+      "receivedDate": "2026-03-26",
+      "domain": "aiTech",
+      "wordCount": 890,
+      "rawContent": "Google Compresses KV-Cache 6x Without Training — What This Means\n\nGoogle published a paper this week describing a technique to compress the KV-cache in transformer models by 6x with minimal quality loss — and crucially, without any retraining of the underlying model. This is a significant engineering result.\n\nBackground: the KV-cache is the memory structure that stores intermediate computations during inference. It's one of the primary bottlenecks for serving long-context models — a 1M token context window requires enormous amounts of memory just to hold the cache. Reducing cache size by 6x means you can either serve much longer contexts with the same hardware, or serve many more parallel requests.\n\nThe technique (called \"KVSharer\" in the paper) works by identifying and merging similar cache entries across different attention heads. The insight is that many attention heads learn to attend to similar positions and patterns — their cache entries are redundant. By clustering and sharing these entries, you get compression without losing the information that matters.\n\nWhy this matters: inference cost is the current bottleneck for AI deployment at scale. The labs that can serve more tokens per dollar will win the economics of the next few years. Google's infrastructure team has historically been world-class at this kind of systems optimization — and publishing it suggests they're confident in their lead in applying it.\n\nAlso worth noting: the technique is model-agnostic. If it works as described, third parties could apply it to open-source models. Expect to see implementations for Llama 4 and Mistral models within weeks.\n\nRelated: a separate paper from researchers at CMU describes a method for \"speculative decoding\" that achieves 2-4x inference speedup with no quality loss. The key insight is using a small draft model to generate token candidates that the large model then verifies in parallel.\n\nThe inference optimization arms race is intensifying. The cost per useful AI output is falling faster than most people realize."
+    },
+    {
+      "name": "AINews",
+      "sender": "swyx+ainews@substack.com",
+      "receivedDate": "2026-03-26",
+      "domain": "aiTech",
+      "wordCount": 1950,
+      "rawContent": "[AINews] The Biggest Claude Launch of All Time\n\nAnthropic launched Claude 3.7 Sonnet this week — the company's most capable model to date and the first mainstream model to ship with a built-in \"extended thinking\" mode. This is a big deal.\n\nWhat is extended thinking? It's a configurable compute budget that allows the model to reason internally before producing output. Think of it as chain-of-thought but happening inside the model, with the user able to control how much thinking to allow. More thinking = better performance on hard tasks, higher latency, and higher cost. Less thinking = faster, cheaper, closer to Claude 3.5 behavior.\n\nBenchmarks: Claude 3.7 with extended thinking is competitive with o1 on math and science benchmarks. On SWE-bench Verified (measuring real-world software engineering tasks), it scores 62.3% — meaningfully higher than the previous best of around 50%. On GPQA Diamond (graduate-level science questions), it scores 84.8%.\n\nClaude Code integration: extended thinking is already integrated into Claude Code. When you ask Claude Code to tackle a complex refactor or debug a hard problem, it can now \"think\" about it before proposing a solution. Early users report this is qualitatively different — the solutions feel more considered, less like pattern-matching.\n\nPricing: Claude 3.7 Sonnet is priced at $3/M input tokens, $15/M output tokens — the same as Claude 3.5 Sonnet. Extended thinking tokens are priced at $3/M. This is aggressive pricing for this capability tier.\n\nAnthropicCEO Dario Amodei published a blog post alongside the launch arguing that AI coding assistants are approaching the capability level of a \"brilliant friend who happens to be a senior engineer\" — available at all times, never tired, patient with questions. He notes this is qualitatively different from previous productivity tools and expects it to reshape how software is built.\n\nReactions from the developer community have been strongly positive. Multiple developers noted that Claude 3.7 is the first model they've used where they felt comfortable delegating a complex task and walking away. The autonomy threshold has shifted.\n\nOpenAI response: no announcement, but multiple sources report OpenAI is accelerating the release timeline for o3. The Claude 3.7 launch appears to have created urgency.\n\nMeta AI update: Llama 4 is now available in two sizes — Scout (17B MoE) and Maverick (17B MoE). Both are competitive with frontier models from six months ago. The open-source ecosystem moves fast.\n\nMicrosoft Build: Microsoft announced Copilot Studio will support multi-agent orchestration — you can now build workflows where multiple AI agents collaborate on a task. The tooling is still rough but the direction is clear.\n\nIndustry: a16z published their annual \"State of AI\" report. Key stats: enterprise AI adoption up 67% YoY. Most common use case: document processing and summarization. Fastest growing use case: autonomous agents for business process automation. Biggest reported barrier: data quality and integration.\n\nCommunity: Hugging Face hit 1 million public model repositories. The open-source AI ecosystem is larger than most people realize."
+    },
+    {
+      "name": "Data Points",
+      "sender": "datapoints@deeplearning.ai",
+      "receivedDate": "2026-03-25",
+      "domain": "aiTech",
+      "wordCount": 740,
+      "rawContent": "Sora no more: OpenAI shuts down video maker\n\nOpenAI has quietly discontinued Sora, its text-to-video generation product. The product page now redirects to OpenAI's main products page. OpenAI confirmed the shutdown in a brief statement citing \"strategic reallocation of resources.\"\n\nSora launched publicly in December 2024 to significant fanfare. At the time it was widely considered the most capable text-to-video model available. But it struggled with several problems: high generation cost, slow inference (minutes per clip), inconsistency with physics and motion, and limited commercial traction.\n\nThe shutdown is significant for several reasons. First, it demonstrates that even flagship products from top AI labs can be discontinued when the economics don't work. Second, it shows the limits of the current approach to video generation — the models that are good enough to wow in demos aren't good enough to sustain at production scale.\n\nCompetitors: Runway ML, Pika Labs, and Kling (from Kuaishou) remain active. Runway raised $200M in their last round and continues to position as the professional-grade video AI tool for filmmakers and production companies.\n\nWhere video AI goes next: several researchers have argued the path forward is not just better diffusion models but integrating physics simulation and 3D understanding. Text-to-video models that understand causality — why things move the way they do — will be qualitatively different from current approaches.\n\nAlso in AI news: Google's NotebookLM added real-time collaboration features, allowing multiple users to work on the same notebook simultaneously. The product continues to find its audience in research and education contexts.\n\nDeepMind published new results on protein-protein interaction prediction, extending the AlphaFold work to predicting how multiple proteins bind together. The paper has implications for drug discovery — understanding how proteins interact is a key step in designing molecules that disrupt or enable specific biological processes."
+    },
+    {
+      "name": "FounderCoHo",
+      "sender": "foundercoho@substack.com",
+      "receivedDate": "2026-03-25",
+      "domain": "creativeStrategy",
+      "wordCount": 1280,
+      "rawContent": "I Was Wrong About Coding — Jay Jung, Lead of OpenAI GTM Innovation Lab\n\nJay Jung leads OpenAI's GTM Innovation Lab, the team responsible for figuring out how to actually deploy AI in enterprise contexts. Before OpenAI, he was at Stripe and Coinbase. He's one of the clearest thinkers I've encountered on the gap between AI capability and AI deployment.\n\nOn being wrong about coding: \"I used to think AI coding assistants were a productivity tool — like a faster IDE. I was wrong. They're a leverage amplifier. If you're a good engineer, you can now operate like a team. If you're a mediocre engineer, the ceiling doesn't move as much as you'd expect. The quality of your judgment determines the quality of your output. AI just removes the execution bottleneck.\"\n\nOn the enterprise deployment gap: \"The hardest part isn't the model. The hardest part is the interface between the model's capabilities and the company's actual workflows. We have clients who've been trying to deploy AI for 18 months and haven't shipped anything in production. Not because the technology failed — because change management failed. The people who need to use the tool don't trust it, and the people who trust it don't have authority to mandate it.\"\n\nOn what actually works in enterprise AI: \"The use cases that succeed are the ones where the AI is reducing something that was already painful. Summarizing 40-page legal documents. Generating first drafts of proposals. Answering questions about internal documentation. Nobody celebrates these wins because they feel boring. But boring is actually durable.\"\n\nOn the creative side of AI: \"I think people underestimate how much creative work in business is actually template work in disguise. 80% of a sales pitch is the same across deals. 80% of a contract is standard clauses. The creative 20% is where humans add value. AI does the 80% faster and better. The mistake is treating AI as competition for the 20% when it's actually infrastructure for it.\"\n\nOn what founders get wrong: \"They build for the use case they find interesting rather than the one that creates undeniable value. An AI that saves a lawyer 2 hours per day on document review doesn't need a great pitch — the ROI sells itself. An AI that 'transforms creative workflows' needs a lot of faith. Sell the boring wins first.\"\n\nJay will be speaking at the GTM AI Summit in San Francisco in May."
+    },
+    {
+      "name": "The AI Collective",
+      "sender": "aicollectivenewsletter@mail.beehiiv.com",
+      "receivedDate": "2026-03-25",
+      "domain": "aiTech",
+      "wordCount": 560,
+      "rawContent": "DeerFlow 2.0, TradingAgents, Project N.O.M.A.D.\n\nDeerFlow 2.0 released this week. DeerFlow is an open-source deep research framework from ByteDance that orchestrates multiple AI agents to produce comprehensive research reports. Version 2.0 adds support for real-time data sources, improved citation tracking, and a human-in-the-loop review step before final report generation. Early users report it produces research comparable to expensive commercial services at near-zero marginal cost.\n\nTradingAgents is a new open-source framework for building AI-powered trading systems. It uses a multi-agent architecture — a fundamentals analyst agent, a sentiment analyst agent, a risk manager agent, and a portfolio manager agent — that collaborate through a shared context window. The framework is explicitly not a trading bot; it's a research and analysis tool. The authors note that using it for actual trades is \"at your own risk and probably a bad idea.\"\n\nProject N.O.M.A.D.: a research project from a team at MIT describes an architecture for \"Naturally Occurring Multi-Agent Dynamics\" — systems where agent behavior emerges from environment structure rather than explicit orchestration. The paper is theoretical but the implications for agent design are significant. Most current agent frameworks require explicit choreography; N.O.M.A.D. asks whether you can get useful coordination for free from good environment design.\n\nAlso this week: Hugging Face launched \"Inference Providers,\" a unified API for accessing inference from multiple cloud providers (AWS, Azure, GCP, CoreWeave) through a single interface. This is a significant infrastructure play — Hugging Face is positioning as the middleware layer between model authors and infrastructure providers.\n\nThe week's most-cited paper: \"Scaling Laws for Sparse Mixture of Experts\" from Google DeepMind. Key finding: MoE models scale more efficiently than dense models beyond a certain parameter threshold, but the optimal expert routing strategy changes with scale. Practical implication: current MoE architectures may not be optimal at frontier scale."
+    },
+    {
+      "name": "Women in AI Weekly",
+      "sender": "clairexie@substack.com",
+      "receivedDate": "2026-03-24",
+      "domain": "aiTech",
+      "wordCount": 820,
+      "rawContent": "Leveling Up, Please Hold\n\nI've been quiet for the last few weeks. Not because nothing is happening — everything is happening — but because I needed to do some actual learning before I had anything useful to say.\n\nHere's what I've been doing: I built something. A small agent that helps me manage my newsletter research workflow. It searches my saved articles, pulls relevant passages, and drafts summaries that I then edit. It's not fancy. But building it taught me more about how these systems actually work than six months of reading papers did.\n\nThis is the thing I keep noticing in conversations with women who are new to the AI space: there's a bias toward understanding before doing. We want to fully comprehend the technology before we touch it. And that's a real barrier in a field that's moving this fast. The people who are learning fastest are the people who are shipping things, breaking things, and iterating.\n\nThe model has changed. It used to be that you needed deep technical knowledge to build AI products — you needed to understand how transformers work, how to fine-tune, how to deploy. You still need that for frontier research. But for application development, the bar has dropped dramatically. You can build real things with natural language, a basic understanding of APIs, and a tolerance for ambiguity.\n\nThe ambiguity tolerance piece is underrated. These tools produce outputs that are probabilistic, sometimes wrong, often surprising. People who are comfortable with \"good enough for now, iterate from here\" thrive. People who need certainty before proceeding struggle.\n\nWho I'm watching: Joy Buolamwini's work on algorithmic bias continues to be essential. Daniela Amodei's leadership at Anthropic is an important counterexample to the \"AI is a boys' club\" narrative. Dr. Timnit Gebru's DAIR Institute is doing the long-term structural work that doesn't get enough attention.\n\nEvents coming up: Women in AI Summit, London, April 28-29. Applications open now. I'll be speaking on the second day.\n\nNext issue: back to normal. I have a lot to say about extended thinking models and what they mean for how we work."
+    },
+    {
+      "name": "Onassis ONX",
+      "sender": "contact@onx.studio",
+      "receivedDate": "2026-03-24",
+      "domain": "culture",
+      "wordCount": 380,
+      "rawContent": "Spring Programming at ONX\n\nThis spring at ONX Studio, we're exploring the boundaries between computation and embodiment — how digital systems shape physical experience and vice versa.\n\nUpcoming events:\n\nApril 3 — Artist Talk: Refik Anadol on his new commission for the Onassis Cultural Centre in Athens. The work uses machine learning to process 10 million images of the Mediterranean and produce a real-time generative installation. Anadol will discuss his practice and the ethical questions around training data at scale.\n\nApril 10 — Panel: \"Who Owns the Training Data?\" with legal scholars, artists, and technologists discussing the copyright questions at the heart of generative AI. Moderated by Kyle Chayka.\n\nApril 17 — Performance: A new work by Imogen Heap integrating live biometric data from the audience into real-time musical composition. Limited seating.\n\nApril 24 — Workshop: Introduction to generative art tools for artists who are AI-curious but not technical. No prerequisites. Bring a project you want to make.\n\nMay residencies: Applications are open for the ONX summer residency program for artists working at the intersection of technology and performance. Stipend of $15,000. Housing provided. Deadline April 15.\n\nONX Studio is located at 645 West 22nd Street, New York. All events are free and open to the public. RSVP required — capacity is limited."
+    },
+    {
+      "name": "GameDiscoverCo",
+      "sender": "gamediscoverability@substack.com",
+      "receivedDate": "2026-03-24",
+      "domain": "creativeStrategy",
+      "wordCount": 1680,
+      "rawContent": "Revealed: the numbers behind Steam's '24% cut' in 2025\n\nA new analysis using public SteamSpy data and a methodology developed by a researcher at the University of Vienna estimates that Valve took approximately 24% of total Steam revenue in 2025 — not the headline 30% cut that's usually cited.\n\nWhy the discrepancy? Steam's revenue share tiers. Games that earn over $10M pay 25%. Games that earn over $50M pay 20%. The top 100 games on Steam account for a disproportionate share of total revenue and almost all of them qualify for reduced rates. The effective cut across the entire ecosystem is lower than the standard rate because the biggest payers get discounts.\n\nThis matters for how we think about platform power. Steam is often criticized for its 30% cut, but the reality is more nuanced. For indie developers earning under $10M, they pay 30%. For major studios with blockbuster titles, they pay much less. The platform's pricing structure benefits its most valuable partners — which is rational but rarely discussed.\n\nComparison: Epic Games Store charges 12% flat. But Epic's install base is a fraction of Steam's, and their exclusive strategy has had mixed results. The question for developers isn't \"which platform takes less?\" but \"which platform delivers more value per dollar taken?\" Steam's discovery infrastructure, community tools, and user base often tip the calculation toward Steam even at higher rates.\n\nThe Apple App Store comparison is instructive. Apple charges 30% (15% for small developers under $1M) but also controls the only distribution channel for iOS apps. Steam has no such monopoly — PC gaming has multiple viable storefronts. The different competitive dynamics have produced different outcomes: the App Store cut has held steady while Steam's effective rate has declined through tiering.\n\nDeveloper economics in 2026: the average successful indie game earns $180K lifetime on Steam according to a survey by VGInsights. Median is much lower — around $15K. The distribution is extremely right-skewed. Most games make very little; a small number of breakout hits generate enormous returns. This is not a Steam-specific phenomenon — it characterizes creative markets generally.\n\nNews: Valve quietly launched a \"Steam Curator Connect\" update this week, making it easier for game curators to request review keys directly from developers. This is a significant discovery investment — curators (content creators, community influencers, press outlets) drive meaningful discovery traffic. Streamlining the key request process reduces friction for both sides.\n\nLooking ahead: Summer Game Fest is announced for June 12-15, 2026. The annual showcase has become the de facto replacement for E3 as the major gaming discovery moment of the year. Developers who want to announce for the holiday season should be preparing their reveal timing now."
+    },
+    {
+      "name": "Latent.Space",
+      "sender": "swyx@substack.com",
+      "receivedDate": "2026-03-24",
+      "domain": "aiTech",
+      "wordCount": 1120,
+      "rawContent": "Why There Is No AlphaFold for Materials\n\nAlphaFold revolutionized protein structure prediction. Why hasn't the same thing happened for materials science?\n\nThe short answer: proteins are a constrained problem. There are 20 amino acids. Proteins fold into a relatively small number of structural motifs. The training data — millions of experimentally determined protein structures — is high-quality and well-labeled. AlphaFold succeeded because the problem, while hard, was well-defined.\n\nMaterials science doesn't have these properties. The chemical search space for novel materials is effectively infinite. There are millions of possible crystal structures, each with complex relationships between composition, structure, and properties. Experimental data is sparse, heterogeneous, and often poorly labeled. The \"right answer\" for a materials problem depends on the application — what's optimal for a battery electrode is different from what's optimal for a semiconductor.\n\nWhat's actually happening in computational materials: several promising directions.\n\nDFT (Density Functional Theory) calculations can predict material properties from first principles, but they're computationally expensive. Neural network potentials (NNPs) trained on DFT data can approximate these calculations at a fraction of the cost. Models like MACE and CHGNet are achieving DFT-quality predictions at molecular dynamics speeds.\n\nGraph neural networks for property prediction: models like MEGNet and CGCNN can predict properties like bandgap and formation energy from crystal structure alone. These are useful for high-throughput screening — filtering millions of candidate structures down to promising candidates for experimental validation.\n\nGenerative models for materials: this is the most nascent area. Diffusion models for crystal structures (like CDVAE and DiffCSP) can generate novel materials with specified target properties. The problem is that the generated structures often aren't synthesizable — they're thermodynamically unstable or require conditions that can't be achieved experimentally.\n\nThe synthesis gap is the core unsolved problem. An AlphaFold for materials would need to not just predict properties but predict synthesizability — and that's a much harder problem because synthesis routes are complex, context-dependent, and not well captured in existing databases.\n\nWhere this is going: Google DeepMind's GNoME project identified 2.2 million stable crystal structures, a 45x increase in known stable materials. But identifying stable structures is only the first step. The field needs better tools for predicting synthesis routes, not just properties.\n\nPractical impact timeline: 5-10 years for materials AI to reach the level of impact that bioinformatics AI has achieved today. The bottleneck is experimental validation throughput, not computational capability."
+    },
+    {
+      "name": "ShotDeck",
+      "sender": "newsletter@shotdeck.com",
+      "receivedDate": "2026-03-24",
+      "domain": "culture",
+      "wordCount": 45,
+      "rawContent": "The Tuesday Drop — 03.24.26\n\nThis week's featured cinematography references, curated for directors and DPs. Images and film stills available at shotdeck.com. New collections added: low-key horror lighting, golden hour exteriors, practical light sources in interior drama. Browse the full library at shotdeck.com/collections."
+    },
+    {
+      "name": "The AI Collective",
+      "sender": "aicollectivenewsletter@mail.beehiiv.com",
+      "receivedDate": "2026-03-24",
+      "domain": "aiTech",
+      "wordCount": 310,
+      "rawContent": "So You Want to Write for The Byte?\n\nThe Byte is The AI Collective's weekly long-form section, and we're looking for contributors.\n\nWhat we're looking for: analysis pieces of 800-1200 words on AI developments, with a focus on implications rather than news recaps. We want pieces that help our readers think, not just pieces that inform them. Strong opinions, well-reasoned.\n\nTopics we're actively seeking: AI policy and regulation (especially non-US perspectives), AI in specific industry verticals (healthcare, education, legal), the open-source AI ecosystem, AI ethics and alignment for a general technical audience.\n\nCompensation: $200 per published piece. We publish 1-2 contributor pieces per week.\n\nProcess: send a 2-3 sentence pitch to editorial@aicollective.io. If we're interested we'll commission a draft within 48 hours. We edit lightly.\n\nDeadline for this round: April 7."
+    },
+    {
+      "name": "AINews",
+      "sender": "swyx+ainews@substack.com",
+      "receivedDate": "2026-03-24",
+      "domain": "aiTech",
+      "wordCount": 1760,
+      "rawContent": "[AINews] Dreamer joins Meta Superintelligence Labs\n\nMeta announced a new organization called \"Meta Superintelligence Labs\" (MSL) this week — a research group focused on long-horizon AGI research. The announcement included a list of notable hires, including several researchers from DeepMind and OpenAI.\n\nThe most prominent hire: Yann LeCun will chair an advisory board for MSL, though he remains at Meta AI in his current role. The establishment of a dedicated superintelligence research org signals Meta is taking the long game seriously, not just the near-term product applications.\n\nReaction from the AI community was divided. Some see it as a serious commitment to fundamental research. Others see it as a talent retention play — a way to keep researchers who might otherwise leave for Anthropic or OpenAI. The two interpretations aren't mutually exclusive.\n\nAlso at Meta: Llama 4 Scout and Maverick are now available on Hugging Face. Scout is a 17B parameter mixture-of-experts model with a 10M token context window — an extraordinary context length for an open model. Maverick is the same architecture optimized for higher throughput.\n\nMicrosoft news: Microsoft's AI chief Mustafa Suleyman gave an interview arguing that the \"AI as tool\" framing is inadequate — that frontier AI systems are better understood as \"co-pilots\" that collaborate rather than execute. He drew a distinction between AI that does what you ask and AI that helps you figure out what to ask. The interview generated significant discussion about human-AI interaction design.\n\nOpenAI regulatory news: OpenAI submitted a 15-page response to the EU AI Act implementation guidelines. The key argument: treating general-purpose AI models as \"high-risk systems\" requires risk assessments that are technically impossible to perform meaningfully given the open-ended nature of these models. This is a substantive regulatory argument, not just lobbying — the technical point has merit even if the conclusion is self-serving.\n\nAcademic paper of the week: \"Constitutional AI: Harmlessness from AI Feedback\" updates from Anthropic's research team showing improvements in their Constitutional AI process. The paper describes how they've moved from a static constitution to a dynamic process that incorporates diverse stakeholder input in defining the principles that guide model behavior.\n\nTooling: Cursor IDE released version 0.45 with significant improvements to its multi-file editing capabilities. The update allows Cursor to hold the full context of a large codebase and make coordinated edits across files — addressing one of the main criticisms of AI coding tools that they're good at single-file edits but poor at systemic changes.\n\nCommunity: the \"AI Engineer\" job title is consolidating. A year ago it was used loosely for anyone building with AI. Now it's emerging as a specific role: someone who builds production AI systems, is fluent in prompt engineering and evaluation, understands retrieval augmentation and fine-tuning, and can work with AI deployment infrastructure. Salaries for strong AI Engineers are tracking with senior software engineer compensation or above."
+    },
+    {
+      "name": "Latent.Space",
+      "sender": "swyx@substack.com",
+      "receivedDate": "2026-03-30",
+      "domain": "aiTech",
+      "wordCount": 680,
+      "rawContent": "Mistral: Voxtral TTS, Forge, Leanstral — and a conversation with Pavan Kumar Reddy and Guillaume Lample\n\nMistral had a big week. They launched Voxtral, their first text-to-speech model, alongside Mistral Forge (their enterprise fine-tuning platform) and Leanstral (a compressed model variant optimized for edge deployment).\n\nVoxtral is notable for a few reasons. First, the quality: early benchmarks put it competitive with ElevenLabs Turbo v2 on naturalness and prosody, at significantly lower cost. Second, the language coverage: 30+ languages including several underserved European languages. Third, the business model: Mistral is positioning Voxtral as an enterprise TTS API, not a consumer product.\n\nThe conversation with Pavan Kumar Reddy (Mistral's head of product) and Guillaume Lample (co-founder, previously at Meta AI where he co-created LLaMA) covered the strategic context. Key quotes from the discussion: On European AI: \"We think there's a real market for sovereign AI — companies and governments who want to know exactly where their data goes and who controls the infrastructure.\" On open source: \"We'll always have open models. The question is which capabilities we release openly and which we hold back for commercial advantage.\" On the TTS launch: \"Voice is the next interface. If you want to be a full-stack AI platform, you need TTS, STT, and multimodal together.\"\n\nLeanstral is the least-hyped but potentially most interesting product of the three. It's a distilled version of Mistral's frontier model, optimized for deployment on devices with limited compute. The target market is enterprise edge deployment — running AI inference locally in environments where cloud connectivity is unreliable or data sovereignty requires it.\n\nMistral's funding context: they raised the largest European AI funding round to date last year. They're one of the few non-US labs that's credibly competing at the frontier. Whether that continues depends on whether the compute economics allow it — training frontier models requires capital that European VCs haven't historically provided at scale."
+    },
+    {
+      "name": "LE BOOK",
+      "sender": "no-reply@lebook.com",
+      "receivedDate": "2026-03-30",
+      "domain": "creativeStrategy",
+      "wordCount": 180,
+      "rawContent": "Save the Date: CONNECTIONS Milan — April 29th\n\nLE BOOK CONNECTIONS Milan returns on April 29th at a new venue in the Brera Design District.\n\nCONNECTIONS is LE BOOK's curated networking event series for the global creative and advertising industry. Milan brings together creative directors, photographers, directors, producers, and brand leaders for a day of presentations, portfolio reviews, and structured introductions.\n\nThe Milan edition focuses on the intersection of fashion, luxury, and emerging media — with particular attention to how Italian creative studios are navigating AI tools and global brand campaigns.\n\nRegistration opens April 7th. Attendance is selective — applications reviewed by the LE BOOK team. Priority given to senior creatives and brand-side decision makers.\n\nFor more information: connections@lebook.com"
+    },
+    {
+      "name": "Simon Willison's Newsletter",
+      "sender": "simonw@substack.com",
+      "receivedDate": "2026-03-28",
+      "domain": "aiTech",
+      "wordCount": 620,
+      "rawContent": "Vibe coding SwiftUI apps is a lot of fun\n\nI got a new 128GB M5 MacBook Pro this week and immediately started experimenting with using Claude to build SwiftUI apps. I've never written serious Swift before. Within a few hours I had a working app that does something genuinely useful for my workflow.\n\nThe experience was different from vibe coding web apps in ways I didn't expect. SwiftUI has a more opinionated structure than most web frameworks — you can't just throw HTML at it. But Claude knows SwiftUI deeply, and the structured nature of the framework actually helps: when Claude generates code that doesn't compile, the error messages from Xcode are specific enough that Claude can fix them directly.\n\nSome observations from the session: The 128GB RAM matters more than I expected. Running a local model (Ollama with Llama 4), Xcode, and multiple browser tabs simultaneously used 60+ GB without breaking a sweat. The M5's neural engine is fast but local model inference still can't match Claude's quality for this kind of task. The sweet spot I found: local models for quick lookups and boilerplate, Claude for anything requiring real judgment.\n\nOn profiling HN users: I spent part of the weekend building a small tool that uses the HN API to analyze the posting patterns of specific users. The exercise was mostly about learning the API, but it produced some interesting data. The median HN commenter posts fewer than 10 times per year. The top 1% of commenters by volume account for roughly 40% of all comments. HN feels like a conversation but it's actually a performance by a small audience.\n\nWhat I'm reading: \"The Coming Wave\" by Mustafa Suleyman — finally got around to it. Well-argued case for containment as a policy strategy, though I find the containment proposals underspecified. More convincing on the problem than on the solution.\n\nNext: I'm going to write up my SwiftUI vibe coding session in more detail. There are specific prompting patterns that work well for Xcode development that I haven't seen documented anywhere."
+    },
+    {
+      "name": "The Batch",
+      "sender": "thebatch@deeplearning.ai",
+      "receivedDate": "2026-03-27",
+      "domain": "aiTech",
+      "wordCount": 920,
+      "rawContent": "Nvidia's Open Salvo, OpenAI's Amazon Deal, Grok Cuts Video Prices\n\nNvidia open-sourced several AI software components this week in what analysts are reading as a competitive move against AMD and Intel. The release includes optimized CUDA kernels for transformer inference, a new memory management library for large model serving, and updated tooling for multi-GPU communication. These aren't core hardware differentiators — they're software layers that benefit the entire Nvidia ecosystem while raising the technical bar for competitors.\n\nOpenAI and Amazon announced an expanded partnership. AWS will become a preferred cloud provider for OpenAI's infrastructure, and Amazon will integrate OpenAI models more deeply into AWS services. The deal is estimated at $11B over five years. It's a notable shift — OpenAI had previously relied primarily on Microsoft Azure. The Amazon partnership doesn't replace Microsoft but diversifies OpenAI's infrastructure dependencies.\n\nxAI cut Grok video generation prices by 60%. Grok's video generation is powered by a model from a third-party provider and the price cut follows similar moves by Runway and Pika. The video generation market is commoditizing rapidly — quality differences are narrowing and cost is becoming the primary competitive variable.\n\nThe anti-AI coalition: a group of academics, artists, and technologists published an open letter arguing that slowing AI progress is both possible and desirable. The letter proposes a six-month moratorium on training runs above a certain compute threshold, international coordination on AI safety standards, and increased public funding for AI safety research. The letter has generated significant attention but faces the standard criticism: unilateral slowdowns benefit competitors who don't comply.\n\nAndrew Ng's response in The Batch: the arguments for slowing AI progress consistently underweight the potential benefits and overweight the risks of capability advances, relative to the risks of slower progress. He notes that many AI applications in healthcare, climate, and education are being delayed by excessive caution. The debate between accelerationists and deccelerationists is intensifying and both sides are hardening their positions."
+    },
+    {
+      "name": "Matt Navarra",
+      "sender": "matt@mattnavarra.com",
+      "receivedDate": "2026-03-27",
+      "domain": "creativeStrategy",
+      "wordCount": 780,
+      "rawContent": "2026 LinkedIn Benchmarks — Where Do You Rank?\n\nNew data out this week from Hootsuite and Socialinsider gives us the clearest picture yet of what good LinkedIn performance looks like in 2026.\n\nKey benchmarks: Average engagement rate for company pages is 0.54%. Pages posting video content average 1.2% engagement — 2x the platform average. Personal profiles with 5,000+ followers average 2.1% engagement. The engagement gap between personal and company accounts continues to widen — human voices outperform brand voices significantly.\n\nImplication for brands: invest in employee advocacy and executive thought leadership, not brand page content. The LinkedIn algorithm favors personal accounts, and the authenticity premium on the platform is real.\n\nOn Meta's \"big tobacco moment\": a former Meta executive published a tell-all this week describing how the company internally acknowledged the negative mental health effects of Instagram on teenagers while publicly disputing the research. The comparison to how tobacco companies handled health research in the 1970s is explicit in the piece. Meta's stock dropped 4% on the day of publication.\n\nThis is the third major whistleblower moment for Meta in five years. The pattern suggests structural issues in how the company processes internal research — findings that are commercially inconvenient get buried rather than acted on. The regulatory implications are significant: if internal documents show Meta knew about harms and concealed them, the liability exposure is substantial.\n\nSocial media tool launches this week: Sprout Social launched AI-powered \"sentiment trajectory\" analysis — tracking how sentiment around a topic shifts over a conversation thread rather than measuring point-in-time sentiment. Buffer launched a LinkedIn-native scheduling feature that maintains formatting better than third-party tools. Later added TikTok analytics for business accounts.\n\nCreator economy note: Substack reported crossing 5 million paid subscriptions across all publications on the platform. The newsletter economy continues to grow even as social media attention fragments."
+    },
+    {
+      "name": "LE BOOK",
+      "sender": "no-reply@lebook.com",
+      "receivedDate": "2026-03-26",
+      "domain": "creativeStrategy",
+      "wordCount": 320,
+      "rawContent": "CONNECTIONS Paris — A Day of Ideas, Talents & Connections\n\nLE BOOK CONNECTIONS Paris took place on March 19th at Fondation Louis Vuitton. More than 400 creative professionals gathered for a day of curated meetings, portfolio presentations, and industry conversations.\n\nHighlights from the day: A panel discussion on the future of visual identity in the age of AI-generated imagery. A keynote by creative director Mathieu Lehanneur on materiality and digital experience. Portfolio reviews between emerging photographers and global brands including Chanel, LVMH, and L'Oréal.\n\nThe conversation that dominated the day: how brands are navigating the tension between AI-generated assets and their existing relationships with photographers, directors, and illustrators. Several brand-side participants noted they're under pressure to use AI tools to reduce production costs while simultaneously fielding concerns from their creative partners about displacement.\n\nThe next CONNECTIONS events: Milan on April 29th, New York in October.\n\nLE BOOK is the global creative resource for the advertising, photography, film, and design industries. CONNECTIONS events take place in Paris, Milan, New York, Los Angeles, and London."
+    },
+    {
+      "name": "AINews",
+      "sender": "swyx+ainews@substack.com",
+      "receivedDate": "2026-03-25",
+      "domain": "aiTech",
+      "wordCount": 1580,
+      "rawContent": "[AINews] Apple's War on Slop\n\nApple announced aggressive new App Store policies targeting AI-generated slop apps this week. The new guidelines require apps that use AI to generate content to disclose this to users, prohibit apps whose primary value proposition is bulk AI-generated content, and establish a new review process for apps that use generative AI in user-facing features.\n\nThe move is notable for several reasons. Apple has historically been reactive on policy — they change guidelines in response to problems after they emerge. Targeting slop proactively suggests they see content quality degradation as an existential risk to the App Store's value proposition. The \"App Store used to mean quality\" brand is worth protecting.\n\nThe enforcement challenge is significant. The new guidelines are easier to write than to apply — distinguishing \"AI-assisted content\" from \"AI-generated slop\" requires judgment calls that won't be consistent across thousands of app reviewers. Expect extensive litigation in App Store Review forums.\n\nMicrosoft AI executive news: Allen Institute for AI (AI2) president Ali Farhadi has joined Microsoft as CVP of AI. AI2 is the Paul Allen-founded research organization known for producing foundational AI research and open-source models. Farhadi's move to Microsoft signals the organization's continued shift toward applied research and commercial deployment.\n\nOpenAI Sora: confirmed shut down this week. First major product casualty of OpenAI's \"strategic reallocation.\" The question now is what gets cut next — OpenAI has an unusually wide product surface for a company of its age.\n\nLiteLLM supply chain vulnerability: a researcher disclosed a supply chain vulnerability in LiteLLM, a popular open-source library used to interface with multiple LLM providers. The vulnerability could allow a malicious model response to execute arbitrary code on the server running LiteLLM. Patch available immediately. If you're using LiteLLM in production, update now.\n\nThe supply chain security issue is a preview of a broader problem: as AI libraries become critical infrastructure, they become high-value targets. The LiteLLM vulnerability required relatively unsophisticated exploitation — a model response that included shell commands that got passed to an exec() call. Defense: never execute content from model responses without strict sanitization.\n\nCommunity projects of the week: Open Interpreter released a significant update with better sandboxing for code execution. Aider (CLI coding assistant) added support for Claude 3.7 extended thinking. Fabric (AI prompt management tool) hit 30,000 GitHub stars.\n\nIn memoriam: the open-source AI community lost Jim Keller this week — not the chip architect, but a researcher who had been a quiet but essential contributor to the early LLM ecosystem, particularly in work on positional encodings and context length. Several researchers posted tributes noting his generosity with time and ideas.\n\nWeekend read: \"The Unreasonable Effectiveness of Data\" (classic Google paper from 2009) is worth revisiting in the context of scaling laws. The central argument — that more data beats better algorithms — has held up remarkably well. The current debate about whether we're hitting a data wall for pretraining is a direct continuation of the questions that paper raised."
+    }
+  ]
+}
